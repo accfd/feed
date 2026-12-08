@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>feed — @efdeyeee</title>
+  <meta name="description" content="Studio quote minimalis & galeri feed lokal bergaya @efdeyeee, siap share ke Instagram." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">FDY</div>
+      <div class="brand-text">
+        <h1>feed</h1>
+        <span>@efdeyeee</span>
+      </div>
+    </div>
+
+    <nav class="view-tabs" role="tablist" aria-label="Navigasi utama">
+      <button type="button" class="view-tab active" data-view="studio" role="tab" aria-selected="true">
+        Studio
+      </button>
+      <button type="button" class="view-tab" data-view="gallery" role="tab" aria-selected="false">
+        Galeri <span class="tab-count" id="galleryCount">0</span>
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <a class="ig-link" href="https://www.instagram.com/efdeyeee/" target="_blank" rel="noopener noreferrer">
+        Instagram ↗
+      </a>
+    </div>
+  </header>
+
+  <!-- STUDIO VIEW -->
+  <main class="workspace" id="studioView">
+    <!-- Preview Column -->
+    <section class="preview-panel" aria-label="Preview desain">
+      <div class="preview-header">
+        <div class="slide-bar" id="slideBar" role="tablist" aria-label="Slide carousel">
+          <!-- Slides rendered by JS -->
+        </div>
+        <span class="resolution-badge" id="resolutionBadge">1080 × 1350 px</span>
+      </div>
+
+      <div class="canvas-stage">
+        <div class="canvas-frame" id="canvasFrame">
+          <canvas id="quoteCanvas" width="1080" height="1350"></canvas>
+        </div>
+      </div>
+
+      <div class="primary-actions">
+        <button type="button" class="btn btn-primary" id="btnShare">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Share ke IG</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnDownload">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="btnDownloadLabel">Download PNG</span>
+        </button>
+      </div>
+
+      <div class="secondary-actions">
+        <button type="button" class="btn btn-ghost" id="btnSaveGallery">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span id="btnSaveGalleryLabel">Simpan ke Galeri</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="btnNewPost" hidden>
+          + Buat Baru
+        </button>
+      </div>
+
+      <p class="share-hint" id="shareHint">
+        Di HP, klik <strong>Share ke IG</strong> untuk langsung buka Instagram &amp; tambah lagu.
+      </p>
+    </section>
+
+    <!-- Controls Column -->
+    <section class="controls-panel" aria-label="Editor quote">
+      <!-- Quote Input -->
+      <div class="card">
+        <div class="card-head">
+          <label for="quoteInput" class="card-title">Kata-kata</label>
+          <div class="inline-meta">
+            <span id="charCount">0 karakter</span>
+            <button type="button" class="text-btn" id="btnClearText">Hapus</button>
+          </div>
+        </div>
+        <textarea
+          id="quoteInput"
+          rows="6"
+          placeholder="tulis catatan atau quote kamu di sini..."
+          spellcheck="false"
+        ></textarea>
+        <div class="quick-presets">
+          <span class="preset-label">Contoh:</span>
+          <button type="button" class="chip" data-sample="short">Pendek</button>
+          <button type="button" class="chip" data-sample="medium">Sedang</button>
+          <button type="button" class="chip" data-sample="long">Panjang</button>
+        </div>
+      </div>
+
+      <!-- Format & Style -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Format &amp; Gaya</span>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Rasio Instagram</span>
+          <div class="segmented" id="ratioGroup" role="radiogroup" aria-label="Rasio gambar">
+            <button type="button" class="seg-btn active" data-ratio="4:5">4:5 Feed</button>
+            <button type="button" class="seg-btn" data-ratio="3:4">3:4 Grid</button>
+            <button type="button" class="seg-btn" data-ratio="1:1">1:1 Square</button>
+            <button type="button" class="seg-btn" data-ratio="9:16">9:16 Story</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <span class="field-label">Tema</span>
+            <div class="theme-swatches" id="themeGroup">
+              <button type="button" class="swatch active" data-theme="white" title="Putih Polos (@efdeyeee)" style="--bg:#ffffff; --fg:#181818;">
+                <span></span>
+              </button>
+              <button type="button" class="swatch" data-theme="paper" title="Warm Paper" style="--bg:#faf9f6; --fg:#1f1f1f;">
+                <span></span>
+              </button>
+              <button type="button" class="swatch" data-theme="soft" title="Soft Gray" style="--bg:#f3f4f6; --fg:#181818;">
+                <span></span>
+              </button>
+              <button type="button" class="swatch" data-theme="dark" title="Dark Mode" style="--bg:#111111; --fg:#f5f5f5;">
+                <span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Rata Teks</span>
+            <div class="segmented compact" id="alignGroup">
+              <button type="button" class="seg-btn active" data-align="left">Kiri</button>
+              <button type="button" class="seg-btn" data-align="center">Tengah</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Gaya Font (Arial Nova)</span>
+          <div class="segmented compact" id="weightGroup">
+            <button type="button" class="seg-btn active" data-weight="300">Cetak Ringan</button>
+            <button type="button" class="seg-btn" data-weight="400">Reguler</button>
+          </div>
+        </div>
+
+        <!-- Typography Sliders -->
+        <div class="field-group">
+          <div class="slider-head">
+            <label for="fontSizeSlider" class="field-label">Ukuran Font</label>
+            <div class="slider-controls">
+              <label class="toggle-inline">
+                <input type="checkbox" id="autoSizeToggle" checked />
+                <span>Auto</span>
+              </label>
+              <span class="slider-value" id="fontSizeValue">Auto</span>
+            </div>
+          </div>
+          <input type="range" id="fontSizeSlider" min="26" max="92" value="70" disabled />
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <div class="slider-head">
+              <label for="lineHeightSlider" class="field-label">Spasi Baris</label>
+              <span class="slider-value" id="lineHeightValue">1.25</span>
+            </div>
+            <input type="range" id="lineHeightSlider" min="1.1" max="1.65" step="0.05" value="1.25" />
+          </div>
+
+          <div class="field-group">
+            <div class="slider-head">
+              <label for="marginSlider" class="field-label">Margin Kiri–Kanan</label>
+              <span class="slider-value" id="marginValue">11%</span>
+            </div>
+            <input type="range" id="marginSlider" min="8" max="22" step="1" value="11" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Watermark Settings -->
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">Watermark Bawah</span>
+          <label class="toggle-inline">
+            <input type="checkbox" id="watermarkToggle" checked />
+            <span>Tampilkan</span>
+          </label>
+        </div>
+
+        <div id="watermarkFields">
+          <div class="field-group">
+            <div class="slider-head">
+              <label for="wmSizeSlider" class="field-label">Ukuran Watermark</label>
+              <span class="slider-value" id="wmSizeValue">125px</span>
+            </div>
+            <input type="range" id="wmSizeSlider" min="80" max="220" step="5" value="125" />
+          </div>
+
+          <div class="logo-upload-row">
+            <div class="logo-preview-wrap">
+              <img id="logoThumb" alt="Watermark FDY" />
+              <span id="logoStatus">Watermark asli FDY</span>
+            </div>
+            <div class="logo-actions">
+              <label class="btn-outline-sm" for="logoInput">Ganti</label>
+              <input type="file" id="logoInput" accept="image/png,image/svg+xml,image/webp,image/jpeg" hidden />
+              <button type="button" class="text-btn" id="btnResetLogo" hidden>Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caption Helper -->
+      <div class="card">
+        <div class="card-head">
+          <label for="captionInput" class="card-title">Caption Instagram</label>
+          <button type="button" class="text-btn" id="btnCopyCaption">Copy Caption</button>
+        </div>
+        <textarea
+          id="captionInput"
+          rows="3"
+          placeholder="tulis caption atau hashtag (otomatis ikut ter-copy saat share)..."
+        ></textarea>
+      </div>
+    </section>
+  </main>
+
+  <!-- GALLERY / IG FEED PREVIEW VIEW -->
+  <section class="gallery-view" id="galleryView" hidden aria-label="Galeri feed lokal">
+    <div class="gallery-toolbar">
+      <div class="gallery-heading">
+        <h2>Preview Feed Lokal</h2>
+        <p>Tersimpan otomatis di perangkat ini. Klik kartu untuk edit, tandai sudah post, atau download ulang.</p>
+      </div>
+      <div class="gallery-filters" id="galleryFilterGroup">
+        <button type="button" class="filter-pill active" data-filter="all">Semua</button>
+        <button type="button" class="filter-pill" data-filter="draft">Draft</button>
+        <button type="button" class="filter-pill" data-filter="posted">Sudah Post</button>
+      </div>
+    </div>
+
+    <div class="ig-grid" id="galleryGrid">
+      <!-- Cards rendered by JS -->
+    </div>
+
+    <div class="gallery-empty" id="galleryEmpty" hidden>
+      <p>Belum ada feed tersimpan di galeri lokal.</p>
+      <button type="button" class="btn btn-primary" id="btnGoStudio">Buat Quote Pertama</button>
+    </div>
+  </section>
+
+  <!-- Gallery Item Detail Modal -->
+  <div class="modal-backdrop" id="galleryModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Detail Feed</h3>
+          <span class="modal-meta" id="modalMeta"></span>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Tutup">×</button>
+      </div>
+      <div class="modal-preview">
+        <img id="modalImage" alt="Preview feed tersimpan" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="modalBtnEdit">Edit di Studio</button>
+        <button type="button" class="btn btn-secondary" id="modalBtnToggleStatus">Tandai Sudah Post</button>
+        <button type="button" class="btn btn-secondary" id="modalBtnDownload">Download PNG</button>
+        <button type="button" class="btn btn-danger-ghost" id="modalBtnDelete">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/watermark-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
