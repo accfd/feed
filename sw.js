@@ -1,4 +1,4 @@
-const CACHE_NAME = "efdeyeee-feed-v1";
+const CACHE_NAME = "efdeyeee-feed-v2";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

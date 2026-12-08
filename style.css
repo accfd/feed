@@ -20,6 +20,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;
@@ -968,6 +972,20 @@ input[type="range"]:disabled {
 
   .topbar-actions .ig-link:not(.install-btn) {
     display: none;
+  }
+
+  .topbar {
+    gap: 8px;
+  }
+
+  .brand-text span {
+    display: none;
+  }
+
+  .install-btn {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 6px 10px;
   }
 
   .gallery-view {
