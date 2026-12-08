@@ -189,6 +189,7 @@
         Math.max(0, Number(merged.activeSlide) || 0),
         merged.slides.length - 1
       );
+      merged.editingPostId = null;
       return merged;
     } catch {
       return { ...defaultState, slides: [...defaultState.slides] };
@@ -579,6 +580,23 @@
     }).format(new Date(ts));
   }
 
+  function getSnapshotSignature(snap) {
+    return JSON.stringify({
+      slides: snap.slides,
+      ratio: snap.ratio,
+      theme: snap.theme,
+      align: snap.align,
+      fontWeight: snap.fontWeight,
+      autoSize: snap.autoSize,
+      fontSize: snap.fontSize,
+      lineHeight: snap.lineHeight,
+      marginPct: snap.marginPct,
+      showWatermark: snap.showWatermark,
+      wmWidth: snap.wmWidth,
+      caption: snap.caption,
+    });
+  }
+
   async function saveCurrentToGallery(silent = false) {
     const hasContent = state.slides.some((s) => (s || "").trim().length > 0);
     if (!hasContent) {
@@ -588,9 +606,34 @@
 
     try {
       const now = Date.now();
+      const snapshot = {
+        slides: [...state.slides],
+        ratio: state.ratio,
+        theme: state.theme,
+        align: state.align,
+        fontWeight: state.fontWeight,
+        autoSize: state.autoSize,
+        fontSize: state.fontSize,
+        lineHeight: state.lineHeight,
+        marginPct: state.marginPct,
+        showWatermark: state.showWatermark,
+        wmWidth: state.wmWidth,
+        caption: state.caption,
+      };
+
+      // Only overwrite if user explicitly opened an item via "Edit di Studio"
       const existing = state.editingPostId
         ? galleryItems.find((it) => it.id === state.editingPostId)
         : null;
+
+      // Avoid duplicate if clicking Download/Share/Save twice on the exact same unchanged design
+      if (!existing && galleryItems.length > 0) {
+        const latest = galleryItems[0];
+        if (latest.snapshot && getSnapshotSignature(latest.snapshot) === getSnapshotSignature(snapshot)) {
+          if (!silent) showToast("Desain ini sudah ada di Galeri.");
+          return latest;
+        }
+      }
 
       const item = {
         id: existing ? existing.id : `post_${now}_${Math.random().toString(36).slice(2, 7)}`,
@@ -598,30 +641,22 @@
         updatedAt: now,
         status: existing ? existing.status : "draft",
         thumbnail: createThumbnailDataUrl(state),
-        snapshot: {
-          slides: [...state.slides],
-          ratio: state.ratio,
-          theme: state.theme,
-          align: state.align,
-          fontWeight: state.fontWeight,
-          autoSize: state.autoSize,
-          fontSize: state.fontSize,
-          lineHeight: state.lineHeight,
-          marginPct: state.marginPct,
-          showWatermark: state.showWatermark,
-          wmWidth: state.wmWidth,
-          caption: state.caption,
-        },
+        snapshot,
       };
 
       await dbPut(item);
-      state.editingPostId = item.id;
-      saveState();
+
+      // Clear editingPostId after updating so next new quote saves as a separate item
+      if (existing) {
+        state.editingPostId = null;
+        saveState();
+      }
+
       await refreshGallery();
       render();
 
       if (!silent) {
-        showToast(existing ? "Feed di galeri diperbarui!" : "Tersimpan ke Galeri Lokal!");
+        showToast(existing ? "Feed di galeri diperbarui!" : "Tersimpan sebagai feed baru di Galeri!");
       }
       return item;
     } catch {
