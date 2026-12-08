@@ -24,6 +24,7 @@ html,
 body {
   margin: 0;
   padding: 0;
+  padding-bottom: env(safe-area-inset-bottom);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   background: var(--bg-page);
   color: var(--text-main);
@@ -144,6 +145,19 @@ body {
 .ig-link:hover {
   background: var(--bg-subtle);
   border-color: var(--border-strong);
+}
+
+.install-btn {
+  cursor: pointer;
+  font-family: inherit;
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.install-btn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 /* Main Workspace */
@@ -952,7 +966,7 @@ input[type="range"]:disabled {
     max-width: 340px;
   }
 
-  .topbar-actions {
+  .topbar-actions .ig-link:not(.install-btn) {
     display: none;
   }
 
